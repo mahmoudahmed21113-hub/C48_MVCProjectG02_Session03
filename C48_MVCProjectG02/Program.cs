@@ -1,3 +1,8 @@
+using C48_MVCProjectG02.Contexts;
+using C48_MVCProjectG02.Repositories.Classes;
+using C48_MVCProjectG02.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
 namespace C48_MVCProjectG02
 {
     public class Program
@@ -8,6 +13,9 @@ namespace C48_MVCProjectG02
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<GymDbContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
             var app = builder.Build();
 
